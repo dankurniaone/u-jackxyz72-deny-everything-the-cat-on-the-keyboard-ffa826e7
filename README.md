@@ -1,10 +1,10 @@
 # Deny Everything: The Cat on the Keyboard
 
-[![make.fun](https://make.fun/badge/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7.svg)](https://make.fun/competitions/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7)
-[![rank](https://make.fun/badge/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7/dankurniaone/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7/rank.svg)](https://make.fun/competitions/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7)
-[![reward](https://make.fun/badge/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7/dankurniaone/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7/reward.svg)](https://make.fun/competitions/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7)
+[![make.fun](https://make.fun/badge/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7.svg)](https://make.fun/bounty/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7)
+[![rank](https://make.fun/badge/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7/dankurniaone/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7/rank.svg)](https://make.fun/bounty/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7)
+[![reward](https://make.fun/badge/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7/dankurniaone/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7/reward.svg)](https://make.fun/bounty/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7)
 
-Entry for the make.fun bounty [Deny Everything: The Cat on the Keyboard](https://make.fun/competitions/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7).
+Entry for the make.fun bounty [Deny Everything: The Cat on the Keyboard](https://make.fun/bounty/u-jackxyz72-deny-everything-the-cat-on-the-keyboard-ffa826e7).
 
 The cat is sprawled behind the keyboard with one paw still on the keys, squinting like it has never seen a computer in its life. Behind it, the monitor shows a mail window full of key-mash gibberish addressed to the boss at 03:47. Stamped SENT. The cat denies everything.
 
