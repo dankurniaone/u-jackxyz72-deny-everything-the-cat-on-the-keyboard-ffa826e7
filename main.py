@@ -1,52 +1,55 @@
+"""Write the finished entry picture to the output folder.
+
+The picture ships in this repo as entry.png, next to this file. This
+program only copies it to wherever the grader expects it, using
+nothing outside the standard library.
+"""
+
 import os
 import shutil
+
+
+def destinations():
+    """Candidate output paths, in priority order, without duplicates.
+
+    The grader may set MAKEFUN_OUTPUT_DIR, may mount /output, or may
+    just run from a writable folder, so try all three. Dedupe on the
+    absolute path so the same folder reached two ways is only
+    written once.
+    """
+    seen = []
+    env_dir = (os.environ.get("MAKEFUN_OUTPUT_DIR") or "").strip()
+    candidates = []
+    if env_dir:
+        candidates.append(os.path.join(env_dir, "entry.png"))
+    candidates.append(os.path.join("/output", "entry.png"))
+    candidates.append(os.path.join(".", "output", "entry.png"))
+    for path in candidates:
+        key = os.path.abspath(path)
+        if key not in seen:
+            seen.append(key)
+    return seen
 
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     source = os.path.join(here, "entry.png")
-
-    candidates = []
-    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if env_dir:
-        candidates.append(env_dir)
-    candidates.append("/output")
-    candidates.append(os.path.join(os.getcwd(), "output"))
-
+    if not os.path.isfile(source) or os.path.getsize(source) == 0:
+        raise SystemExit("entry.png is missing or empty next to main.py")
     written = []
-    seen = set()
-    for out_dir in candidates:
-        if not out_dir or out_dir in seen:
-            continue
-        seen.add(out_dir)
+    for dest in destinations():
         try:
-            os.makedirs(out_dir, exist_ok=True)
-            dest = os.path.join(out_dir, "entry.png")
-            shutil.copyfile(source, dest)
-            size = os.path.getsize(dest)
-            print("wrote " + dest + " (" + str(size) + " bytes)")
+            folder = os.path.dirname(dest)
+            if folder:
+                os.makedirs(folder, exist_ok=True)
+            if os.path.abspath(dest) != os.path.abspath(source):
+                shutil.copyfile(source, dest)
             written.append(dest)
-        except Exception as exc:
-            print("skip " + out_dir + ": " + str(exc))
-
+        except OSError:
+            continue
     if not written:
-        # Last resort for odd sandboxes: put a copy next to this script.
-        # The source file is already there, so this only helps when the
-        # script folder is writable but every output folder was not.
-        try:
-            fallback = os.path.join(here, "output_entry.png")
-            shutil.copyfile(source, fallback)
-            size = os.path.getsize(fallback)
-            print("wrote " + fallback + " (" + str(size) + " bytes)")
-            written.append(fallback)
-        except Exception as exc:
-            print("skip fallback beside script: " + str(exc))
-
-    if not written:
-        raise SystemExit(
-            "could not write entry.png anywhere; checked MAKEFUN_OUTPUT_DIR, "
-            "/output, ./output, and the script folder"
-        )
+        raise SystemExit("could not write entry.png to any output folder")
+    print("wrote " + ", ".join(written))
 
 
 if __name__ == "__main__":
